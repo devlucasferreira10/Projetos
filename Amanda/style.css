@@ -1,0 +1,181 @@
+/* style.css - NOVO CÓDIGO */
+
+:root {
+    --heart-color: #ff3366; /* Rosa vibrante */
+    --rotation-speed: 25s; /* Velocidade da rotação dos corações */
+}
+
+body {
+    background-color: #00000a;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-color 2s;
+    perspective: 800px;
+}
+
+#space {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.8;
+}
+
+/* --- Coração Principal e Mensagem Centralizada --- */
+
+#heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+#heart {
+    width: 100px;
+    height: 100px;
+    background-color: var(--heart-color);
+    transform: rotate(-45deg) scale(0.5); 
+    transition: transform 3s ease-in-out;
+    position: relative;
+    box-shadow: 0 0 10px var(--heart-color);
+    /* Ajuste para que o coração fique centralizado no seu próprio contêiner */
+    margin-bottom: 50px; 
+}
+
+#heart::before, #heart::after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--heart-color);
+    box-shadow: 0 0 10px var(--heart-color);
+}
+
+#heart::before {
+    top: -50px;
+    left: 0;
+}
+
+#heart::after {
+    left: 50px;
+    top: 0;
+}
+
+/* Estado Final: Coração Crescendo */
+body.grow #heart {
+    transform: rotate(-45deg) scale(3);
+}
+
+#message {
+    position: absolute;
+    color: gold;
+    font-size: 0em; 
+    font-family: 'Brush Script MT', cursive;
+    font-weight: bold;
+    text-shadow: 0 0 10px orange, 0 0 20px yellow;
+    opacity: 0;
+    transition: font-size 2s 3s, opacity 2s 3s;
+    text-align: center;
+    white-space: nowrap; 
+    z-index: 11;
+    
+    /* Mantém a rotação inversa */
+    transform: rotate(45deg); 
+    
+    /* CHAVE DO NOVO AJUSTE: Move o texto mais para baixo (para o centro) */
+    margin-top: 50px; 
+}
+
+/* O texto aparece depois que o coração cresce */
+body.grow #message {
+    font-size: 2.5em; 
+    opacity: 1;
+}
+
+/* O texto aparece depois que o coração cresce */
+body.grow #message {
+    font-size: 2.5em; 
+    opacity: 1;
+}
+
+/* O texto aparece depois que o coração cresce */
+body.grow #message {
+    font-size: 2.5em; 
+    opacity: 1;
+}
+
+/* --- Fogos de Artifício --- */
+
+.firework-spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffea00, 0 0 20px #ff9900;
+    opacity: 0;
+    animation: burst 1.5s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes burst {
+    0% { transform: scale(1); opacity: 1; }
+    50% { opacity: 1; }
+    100% { transform: scale(8); opacity: 0; }
+}
+
+
+/* --- Corações Orbitais (Novidade!) --- */
+
+#orbit {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin var(--rotation-speed) linear infinite;
+    z-index: 8; /* Abaixo do coração principal, acima dos fogos */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.mini-heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.7);
+    transform: rotate(-45deg);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    transition: transform 1s;
+}
+
+.mini-heart::before, .mini-heart::after {
+    content: "";
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: inherit;
+    box-shadow: inherit;
+}
+
+.mini-heart::before {
+    top: -15px;
+    left: 0;
+}
+
+.mini-heart::after {
+    left: 15px;
+    top: 0;
+}
